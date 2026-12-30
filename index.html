@@ -1,41 +1,49 @@
 <!doctype html>
 <html lang="en">
-  <head>
-    <meta charset="UTF-8" />
-    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
-    <meta name="theme-color" content="#172b3b" />
-    <title>Roomcraft — A little room, a lot of possibility</title>
-  </head>
-  <body>
-    <div id="app">
-      <header class="topbar">
-        <a class="brand" href="#" aria-label="Roomcraft home"><span class="brand-mark">R</span><span>ROOMCRAFT</span></a>
-        <div class="level-label"><span class="level-dot"></span> LITTLE LOFT <span class="level-number">01 / 01</span></div>
-        <button id="reset" class="reset-button" type="button">↻ <span>Reset room</span></button>
-      </header>
-      <main class="game-shell">
-        <section class="intro">
-          <div class="eyebrow">YOUR FIRST LITTLE SPACE</div>
-          <h1>Make yourself <em>at home.</em></h1>
-          <p>Every little thing has its place. Drag the furniture into your room to make it yours.</p>
-        </section>
-        <section class="workspace" aria-label="Room furnishing game">
-          <aside class="inventory">
-            <div class="panel-heading"><div><span class="eyebrow">THE GOOD STUFF</span><h2>Furniture</h2></div><span id="item-count" class="count">5 ITEMS</span></div>
-            <p class="panel-hint">Pick something up and find its place.</p>
-            <div id="inventory-list" class="inventory-list"></div>
-            <div class="inventory-foot"><span class="tiny-spark">✳</span> A room is made of little things.</div>
-          </aside>
-          <div class="room-panel">
-            <div class="room-toolbar"><span><span class="live-dot"></span> YOUR ROOM</span><span id="placed-count">0 / 5 PLACED</span></div>
-            <div id="game" class="game-canvas" aria-label="Isometric room. Drag furniture here."></div>
-            <div class="room-footer"><span>✥</span> <span>Drag to arrange · Drop to place</span><span class="footer-tip">Find a spot for everything</span></div>
-            <div id="completion" class="completion hidden"><div class="completion-card"><div class="completion-star">✳</div><div class="eyebrow">ROOM COMPLETE</div><h2>Well, isn't this lovely?</h2><p>You found a place for everything.</p><button id="play-again" type="button">Make it yours again ↗</button></div></div>
-          </div>
-        </section>
-        <footer class="page-footer"><span>ROOMCRAFT STUDIO</span><span>TAKE YOUR TIME. MAKE IT HOME.</span><span>BUILT FOR LITTLE MOMENTS ✳</span></footer>
-      </main>
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="theme-color" content="#413561">
+  <title>Roomcraft · Little Loft</title>
+</head>
+<body>
+  <canvas id="sky" aria-hidden="true"></canvas>
+  <main>
+    <header>
+      <h1 aria-label="Roomcraft"><canvas id="house" width="36" height="32"></canvas><span>Roomcraft</span></h1>
+      <div class="level"><div class="level-number"><i></i>LEVEL 1<i></i></div>Little Loft</div>
+      <nav aria-label="Game controls">
+        <button class="tool" id="sound" title="Sound effects" aria-label="Sound effects" aria-pressed="true"><canvas data-icon="sound"></canvas></button>
+        <button class="tool" id="reset" title="Reset room" aria-label="Reset room"><canvas data-icon="reset"></canvas></button>
+        <button class="tool" id="help" title="How to play" aria-label="How to play"><canvas data-icon="help"></canvas></button>
+      </nav>
+    </header>
+    <section class="frame" id="tray" aria-labelledby="tray-title">
+      <h2 id="tray-title"><i></i>Furniture<i></i></h2>
+      <div id="inventory"></div>
+      <div class="progress">
+        <div id="meter" aria-hidden="true"></div>
+        <output id="count" aria-live="polite"></output>
+      </div>
+    </section>
+    <div id="game" tabindex="0" role="application" aria-label="Little Loft. Select furniture, then use arrow keys to move and Enter to place."></div>
+    <div id="actions">
+      <div id="status" role="status"><canvas data-icon="hand"></canvas><span>Drag furniture into the room</span></div>
+      <button id="rotate" title="Rotate selected furniture (R)"><kbd>R</kbd>Rotate</button>
+      <button id="undo" title="Undo last move (Z)"><kbd>Z</kbd>Undo</button>
     </div>
-    <script type="module" src="/src/main.ts"></script>
-  </body>
+  </main>
+  <canvas id="floating" hidden></canvas>
+  <dialog id="modal" aria-labelledby="modal-heading">
+    <section class="frame pop">
+      <h2 id="modal-heading"></h2>
+      <div id="message"></div>
+      <div class="options">
+        <button id="cancel" class="choice"></button>
+        <button id="accept" class="choice primary"></button>
+      </div>
+    </section>
+  </dialog>
+  <script type="module" src="/src/main.ts"></script>
+</body>
 </html>
