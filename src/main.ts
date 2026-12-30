@@ -46,7 +46,8 @@ class RoomScene extends Phaser.Scene{
  private drop(){if(!this.active)return;const p=this.input.activePointer,cell=this.cellAt(p.x,p.y);if(this.valid(this.active,cell.x,cell.y)){this.placed.push({id:this.active,x:cell.x,y:cell.y})}else if(this.draggingPlaced){this.placed.push({id:this.active,x:this.startCell.x,y:this.startCell.y})}this.active=undefined;this.draggingPlaced=false;this.ghost?.clear();this.sprites.forEach(s=>s.destroy());this.sprites.clear();this.renderPlaced();updateUI()}
  reset(){this.placed=[];this.active=undefined;this.sprites.forEach(s=>s.destroy());this.sprites.clear();this.ghost?.clear();updateUI()}
  pointerAt(x:number,y:number){const p=this.input.activePointer;p.x=x;p.y=y;this.movePointer(p)}
- finishPointer(x:number,y:number){const p=this.input.activePointer;p.x=x;p.y=y;this.drop()}\n getPlaced(){return this.placed.map(p=>p.id)}
+ finishPointer(x:number,y:number){const p=this.input.activePointer;p.x=x;p.y=y;this.drop()}
+ getPlaced(){return this.placed.map(p=>p.id)}
 }
 let scene:RoomScene;
 const game=new Phaser.Game({type:Phaser.CANVAS,parent:'game',backgroundColor:'#f7faf6',pixelArt:true,antialias:false,scale:{mode:Phaser.Scale.RESIZE,width:800,height:600},scene:[RoomScene]});
